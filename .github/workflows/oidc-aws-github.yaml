@@ -14,6 +14,12 @@ jobs:
   aws-oidc:
     runs-on: ubuntu-latest
     steps:
+      - name: Debug claims
+        run: |
+          echo "REF:       $GITHUB_REF"
+          echo "REF_NAME:  $GITHUB_REF_NAME"
+          echo "EVENT:     $GITHUB_EVENT_NAME"
+          echo "REPO:      $GITHUB_REPOSITORY"
       - name: Configure AWS credentials (keyless)
         uses: aws-actions/configure-aws-credentials@v4
         with:
