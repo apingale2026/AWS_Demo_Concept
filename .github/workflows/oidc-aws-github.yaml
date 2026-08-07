@@ -1,0 +1,27 @@
+name: OIDC AWS Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: 
+      - main 
+
+permissions:
+  id-token: write        # REQUIRED — lets the job request the OIDC token
+  contents: read
+
+jobs:
+  aws-oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials (keyless)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::ACCOUNT_ID:role/github-actions-oidc-role
+          aws-region: ap-south-1
+          # no access key / secret anywhere — that's the whole point
+
+      - name: Prove it worked
+        run: |
+          aws sts get-caller-identity     # shows the assumed role
+          aws s3 ls                       # lists buckets — proves permissions work
