@@ -17,7 +17,7 @@ jobs:
       - name: Configure AWS credentials (keyless)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::ACCOUNT_ID:role/github-actions-oidc-role
+          role-to-assume: arn:aws:iam::360382398203:role/aws-github-role
           aws-region: ap-south-1
           # no access key / secret anywhere — that's the whole point
 
